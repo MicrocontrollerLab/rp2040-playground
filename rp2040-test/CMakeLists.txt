@@ -35,7 +35,10 @@ pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(rp2040-test rp2040-test.cpp )
+add_executable(rp2040-test
+    rp2040-test.cpp
+    src/display/oled_display.cpp
+)
 
 pico_set_program_name(rp2040-test "rp2040-test")
 pico_set_program_version(rp2040-test "0.1")
@@ -46,7 +49,9 @@ pico_enable_stdio_usb(rp2040-test 1)
 
 # Add the standard library to the build
 target_link_libraries(rp2040-test
-        pico_stdlib)
+    pico_stdlib
+    hardware_i2c
+)
 
 # Add the standard include files to the build
 target_include_directories(rp2040-test PRIVATE

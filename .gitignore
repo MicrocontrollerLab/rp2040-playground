@@ -66,3 +66,38 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+
+
+# Raspberry Pi Pico build artifacts
+*.uf2
+*.elf
+*.hex
+*.bin
+*.map
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.secret
+secrets/
+credentials/
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local editor settings
+.vscode/settings.json
+.vscode/launch.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local VS Code configuration
+**/.vscode/
