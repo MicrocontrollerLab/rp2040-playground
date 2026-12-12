@@ -28,6 +28,13 @@ set(PICO_BOARD waveshare_rp2040_zero CACHE STRING "Board type")
 # Pull in Raspberry Pi Pico SDK (must be before project)
 include(pico_sdk_import.cmake)
 
+# SSD1306 library
+set(PICO_SSD1306_PATH
+    "${CMAKE_CURRENT_LIST_DIR}/lib/pico-ssd1306-master"
+)
+
+include("${PICO_SSD1306_PATH}/external/pico_ssd1306_import.cmake")
+
 project(rp2040-test C CXX ASM)
 
 # Initialise the Raspberry Pi Pico SDK
@@ -51,6 +58,7 @@ pico_enable_stdio_usb(rp2040-test 1)
 target_link_libraries(rp2040-test
     pico_stdlib
     hardware_i2c
+    pico_ssd1306
 )
 
 # Add the standard include files to the build

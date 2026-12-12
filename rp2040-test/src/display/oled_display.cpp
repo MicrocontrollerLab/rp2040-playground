@@ -1,64 +1,114 @@
-
 #include "oled_display.h"
 #include "../constants/gpio_definitions.h"
 
+#include "pico/stdlib.h"
 #include "hardware/i2c.h"
 #include "hardware/gpio.h"
+extern "C" {
+    #include "ssd1306.h"
+}
+
 #include <stdio.h>
 
-void oled_init()
+#define OLED_ADDRESS 0x3C
+
+static ssd1306_t display;
+static bool initialized = false;
+
+// A 16x16 white bitmap for the display test
+static const uint8_t test_bitmap_data[] = {
+    0xFF, 0xFF,
+    0xFF, 0xFF,
+    0xFF, 0xFF,
+    0xFF, 0xFF,
+    0xFF, 0xFF,
+    0xFF, 0xFF,
+    0xFF, 0xFF,
+    0xFF, 0xFF,
+    0xFF, 0xFF,
+    0xFF, 0xFF,
+    0xFF, 0xFF,
+    0xFF, 0xFF,
+    0xFF, 0xFF,
+    0xFF, 0xFF,
+    0xFF, 0xFF,
+    0xFF, 0xFF
+};
+
+static const bitmap_t test_bitmap = {
+    16,
+    16,
+    test_bitmap_data
+};
+
+bool oled_init()
 {
-    static bool initialized = false;
+    if (initialized)
+        return true;
 
+    printf("[OLED] Initializing I2C...\n");
+
+    i2c_init(I2C_PORT, 100 * 1000);
+
+    gpio_set_function(I2C_SDA, GPIO_FUNC_I2C);
+    gpio_set_function(I2C_SCL, GPIO_FUNC_I2C);
+
+    gpio_pull_up(I2C_SDA);
+    gpio_pull_up(I2C_SCL);
+
+    printf("[OLED] Creating display...\n");
+
+    display = ssd1306_create(
+        I2C_PORT,
+        OLED_ADDRESS,
+        SSD1306_DISPLAY_SIZE_128x64
+    );
+
+    ssd1306_config_t config = ssd1306_get_default_config();
+    config.contrast = 100;
+
+    printf("[OLED] Initializing SSD1306...\n");
+
+    if (!ssd1306_init(&display, &config))
+    {
+        printf("[OLED] Initialization failed!\n");
+        return false;
+    }
+
+    initialized = true;
+
+    ssd1306_clear_display(&display);
+    ssd1306_show(&display);
+
+    printf("[OLED] Display initialized successfully!\n");
+
+    return true;
+}
+
+void oled_clear()
+{
     if (!initialized)
-    {
-        i2c_init(I2C_PORT, 100 * 1000);
+        return;
 
-        gpio_set_function(I2C_SDA, GPIO_FUNC_I2C);
-        gpio_set_function(I2C_SCL, GPIO_FUNC_I2C);
+    ssd1306_clear_display(&display);
+    ssd1306_show(&display);
+}
 
-        gpio_pull_up(I2C_SDA);
-        gpio_pull_up(I2C_SCL);
+void oled_show_test_pattern()
+{
+    if (!initialized)
+        return;
 
-        initialized = true;
+    ssd1306_clear_display(&display);
 
-        printf("[OLED] I2C initialized\n");
-    }
+    ssd1306_draw_bitmap(
+        &display,
+        &test_bitmap,
+        56,
+        24
+    );
 
-    printf("[OLED] Checking display addresses...\n");
+    ssd1306_show(&display);
 
-    const uint8_t addresses[] = {0x3C, 0x3D};
-
-    // Send a harmless display command as an address probe
-    const uint8_t probe[] = {0x00, 0x00};
-
-    bool found = false;
-
-    for (uint8_t address : addresses)
-    {
-        int result = i2c_write_timeout_us(
-            I2C_PORT,
-            address,
-            probe,
-            sizeof(probe),
-            false,
-            10000
-        );
-
-        if (result == sizeof(probe))
-        {
-            printf("[OLED] Device acknowledged at 0x%02X\n", address);
-            found = true;
-        }
-        else
-        {
-            printf("[OLED] No response at 0x%02X (result: %d)\n",
-                address, result);
-        }
-    }
-
-    if (!found)
-    {
-        printf("[OLED] No display detected!\n");
-    }
+    printf("[OLED] Test pattern displayed!\n");
 }
