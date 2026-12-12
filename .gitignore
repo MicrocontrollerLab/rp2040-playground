@@ -68,13 +68,16 @@ Testing/
 .cache/
 
 
-
 # Raspberry Pi Pico build artifacts
 *.uf2
 *.elf
 *.hex
 *.bin
 *.map
+*.uf2.tmp
+*.dis
+*.lst
+*.sym
 
 # Local environment and secrets
 .env
@@ -90,14 +93,15 @@ credentials/
 *.p12
 *.pfx
 
-# Local editor settings
-.vscode/settings.json
-.vscode/launch.json
+# Local VS Code configuration
+**/.vscode/
+
+# Local development files
+*.code-workspace
+.vs/
+.idea/
 
 # Operating system files
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# Local VS Code configuration
-**/.vscode/
