@@ -41,10 +41,14 @@ project(rp2040-test C CXX ASM)
 pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
-
-add_executable(rp2040-test
+add_executable(
+    rp2040-test
     rp2040-test.cpp
-    src/display/oled_display.cpp
+    src/app/setup.cpp
+    src/app/loop.cpp
+    src/display/oled/oled_display.cpp
+    src/display/oled/screens/oled_screens.cpp
+    src/display/oled/drawing/oled_drawing.cpp
 )
 
 pico_set_program_name(rp2040-test "rp2040-test")
