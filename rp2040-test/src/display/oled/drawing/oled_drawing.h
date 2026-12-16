@@ -10,3 +10,10 @@ void oled_draw_bitmap(
     int x,
     int y
 );
+
+// Draw text at the specified position.
+void oled_draw_text(
+    const char* text,
+    uint8_t x,
+    uint8_t y
+);

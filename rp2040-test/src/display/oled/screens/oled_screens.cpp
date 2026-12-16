@@ -8,57 +8,44 @@
 
 #include <stdint.h>
 
-namespace
-{
-    // A filled 16x16 pixel bitmap.
-    // Each row contains two bytes.
-    constexpr uint8_t TEST_BITMAP[] =
-    {
-        0xFF, 0xFF,
-        0xFF, 0xFF,
-        0xFF, 0xFF,
-        0xFF, 0xFF,
-        0xFF, 0xFF,
-        0xFF, 0xFF,
-        0xFF, 0xFF,
-        0xFF, 0xFF,
-        0xFF, 0xFF,
-        0xFF, 0xFF,
-        0xFF, 0xFF,
-        0xFF, 0xFF,
-        0xFF, 0xFF,
-        0xFF, 0xFF,
-        0xFF, 0xFF,
-        0xFF, 0xFF
-    };
-}
 
+#include "../fonts/google_sans_code_32.h"
+#include "../fonts/raspberry_pi_logo.h"
+#include "../fonts/harbys_font_adapter.h"
 
 void oled_screen_startup()
 {
-    // Clear the previous display content.
-    oled_clear();
+    if (!oled_is_initialized())
+        return;
 
-    // Calculate the centered position of the bitmap.
-    constexpr int bitmap_width = 16;
-    constexpr int bitmap_height = 16;
+    ssd1306_t* display = oled_get_driver();
 
-    const int x = (OLED_WIDTH - bitmap_width) / 2;
-    const int y = (OLED_HEIGHT - bitmap_height) / 2;
+    // Set the font
+    ssd1306_set_font(display, &harbys_font::font);
+    
+    // Clear display
+    ssd1306_clear_display(display);
 
-    // Draw the startup test pattern.
-    oled_draw_bitmap(
-        TEST_BITMAP,
-        bitmap_width,
-        bitmap_height,
-        x,
-        y
-    );
+    // Print text
+    ssd1306_print(display, "Hello World!", 0, 0);
+
+    // Transfer framebuffer to OLED
+    ssd1306_show(display);
 }
-
 
 void oled_screen_test()
 {
-    // Reuse the startup screen for now.
-    oled_screen_startup();
+    if (!oled_is_initialized())
+        return;
+
+    ssd1306_t* display = oled_get_driver();
+
+    // Clear display
+    ssd1306_clear_display(display);
+
+    // Draw Raspberry Pi logo
+    ssd1306_draw_bitmap(display, &raspberry_pi_logo, 0, 0);
+
+    // Transfer framebuffer to OLED
+    ssd1306_show(display);
 }

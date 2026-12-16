@@ -51,3 +51,24 @@ void oled_draw_bitmap(
     // Update the physical OLED.
     oled_update();
 }
+
+void oled_draw_text(
+    const char* text,
+    uint8_t x,
+    uint8_t y
+)
+{
+    if (!oled_is_initialized() || text == nullptr)
+    {
+        return;
+    }
+
+    ssd1306_t* display = oled_get_driver();
+
+    if (display == nullptr)
+    {
+        return;
+    }
+
+    ssd1306_print(display, text, x, y);
+}
