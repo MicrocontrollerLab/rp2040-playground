@@ -11,7 +11,7 @@ void oled_screen_startup()
     ssd1306_t* display = oled_get_driver();
 
     // Set the font
-    ssd1306_set_font(display, &harbys_font::font);
+    ssd1306_set_font(display, &harbys_font::font_12x16);
     
     // Clear display
     ssd1306_clear_display(display);

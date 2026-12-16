@@ -48,6 +48,7 @@ add_executable(
     src/app/loop.cpp
     src/display/oled/oled_display.cpp
     src/display/oled/screens/oled_screens.cpp
+    src/display/oled/animations/oled_animation.cpp
 )
 
 pico_set_program_name(rp2040-test "rp2040-test")

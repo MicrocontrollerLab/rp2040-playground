@@ -1,8 +1,8 @@
+
 #include "setup.h"
 #include "pico/stdlib.h"
 
 #include "../display/oled/oled_display.h"
-#include "../display/oled/screens/oled_screens.h"
 #include <stdio.h>
 
 void setup()
@@ -16,6 +16,4 @@ void setup()
             sleep_ms(100);
         }
     }
-
-    oled_screen_startup();
 }
