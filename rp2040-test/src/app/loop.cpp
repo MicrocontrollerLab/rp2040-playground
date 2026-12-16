@@ -6,5 +6,5 @@ void loop()
 {
     // Main application logic will be implemented here.
 
-    sleep_ms(1000);
+    sleep_ms(100);
 }
