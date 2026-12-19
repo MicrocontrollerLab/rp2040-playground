@@ -1,4 +1,3 @@
-# Generated Cmake Pico project file
 
 cmake_minimum_required(VERSION 3.13)
 
@@ -6,69 +5,65 @@ set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# Initialise pico_sdk from installed location
-# (note this can come from environment, CMake cache etc)
-
-# == DO NOT EDIT THE FOLLOWING LINES for the Raspberry Pi Pico VS Code Extension to work ==
+# Raspberry Pi Pico VS Code Extension configuration
 if(WIN32)
     set(USERHOME $ENV{USERPROFILE})
 else()
     set(USERHOME $ENV{HOME})
 endif()
+
 set(sdkVersion 2.3.1)
 set(toolchainVersion 15_2_Rel1)
 set(picotoolVersion 2.3.1)
 set(picoVscode ${USERHOME}/.pico-sdk/cmake/pico-vscode.cmake)
-if (EXISTS ${picoVscode})
+
+if(EXISTS ${picoVscode})
     include(${picoVscode})
 endif()
-# ====================================================================================
+
 set(PICO_BOARD waveshare_rp2040_zero CACHE STRING "Board type")
 
-# Pull in Raspberry Pi Pico SDK (must be before project)
 include(pico_sdk_import.cmake)
-
-# SSD1306 library
-set(PICO_SSD1306_PATH
-    "${CMAKE_CURRENT_LIST_DIR}/lib/pico-ssd1306-master"
-)
-
-include("${PICO_SSD1306_PATH}/external/pico_ssd1306_import.cmake")
 
 project(rp2040-test C CXX ASM)
 
-# Initialise the Raspberry Pi Pico SDK
 pico_sdk_init()
 
-# Add executable. Default name is the project name, version 0.1
-add_executable(
-    rp2040-test
+# Harbys SSD1306 library
+set(HARBYS_PATH
+    "${CMAKE_CURRENT_LIST_DIR}/lib/pico-ssd1306-master/pico-ssd1306-master"
+)
+
+add_executable(rp2040-test
     rp2040-test.cpp
+
     src/app/setup.cpp
     src/app/loop.cpp
+
     src/display/oled/oled_display.cpp
     src/display/oled/screens/oled_screens.cpp
     src/display/oled/animations/oled_animation.cpp
+
+    # Harbys library source files
+    ${HARBYS_PATH}/ssd1306.cpp
+    ${HARBYS_PATH}/frameBuffer/FrameBuffer.cpp
+    ${HARBYS_PATH}/textRenderer/TextRenderer.cpp
 )
 
 pico_set_program_name(rp2040-test "rp2040-test")
 pico_set_program_version(rp2040-test "0.1")
 
-# Modify the below lines to enable/disable output over UART/USB
 pico_enable_stdio_uart(rp2040-test 0)
 pico_enable_stdio_usb(rp2040-test 1)
 
-# Add the standard library to the build
 target_link_libraries(rp2040-test
     pico_stdlib
     hardware_i2c
-    pico_ssd1306
 )
 
-# Add the standard include files to the build
 target_include_directories(rp2040-test PRIVATE
-        ${CMAKE_CURRENT_LIST_DIR}
+    ${CMAKE_CURRENT_LIST_DIR}
+    ${HARBYS_PATH}
 )
 
 pico_add_extra_outputs(rp2040-test)
-

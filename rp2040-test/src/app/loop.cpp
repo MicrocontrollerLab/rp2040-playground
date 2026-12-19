@@ -8,6 +8,6 @@ void loop()
     // Main application logic will be implemented here.
     oled_animation_update();
 
-    // 
+    // can limit how often the loop runs per minute
     sleep_ms(50);
 }

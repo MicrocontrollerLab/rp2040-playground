@@ -1,24 +1,23 @@
+
 #include "oled_screens.h"
 
 #include "../oled_display.h"
-#include "../fonts/harbys_font_adapter.h"
+#include "textRenderer/TextRenderer.h"
+
+using namespace pico_ssd1306;
 
 void oled_screen_startup()
 {
-    if (!oled_is_initialized())
+    SSD1306* display = oled_get_driver();
+
+    if (display == nullptr)
         return;
 
-    ssd1306_t* display = oled_get_driver();
+    display->clear();
 
-    // Set the font
-    ssd1306_set_font(display, &harbys_font::font_12x16);
-    
-    // Clear display
-    ssd1306_clear_display(display);
+    drawText(display, font_12x16, "HELLO WORLD!", 0, 0);
+    drawText(display, font_8x8, "RP2040 ZERO", 0, 24);
+    drawText(display, font_8x8, "OLED READY", 0, 40);
 
-    // Print text
-    ssd1306_print(display, "Hello World!", 0, 0);
-
-    // Transfer framebuffer to OLED
-    ssd1306_show(display);
+    display->sendBuffer();
 }
